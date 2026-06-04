@@ -1,0 +1,5 @@
+[
+  { "code": "fr", "label": "French", "flag": "/assets/fr-flag.png" },
+  { "code": "es", "label": "Spanish", "flag": "/assets/sp-flag.png" },
+  { "code": "ja", "label": "Japanese", "flag": "/assets/jpn-flag.png" }
+]

@@ -1,0 +1,482 @@
+/* ============================================================
+   Global Reset & Base
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Colors */
+  --color-bg: #e8e8e8;
+  --color-bg-card: #ffffff;
+  --color-accent: #e8395e;
+  --color-text: #1a1a1a;
+  --color-text-secondary: #6b7280;
+  --color-border-focus: #e8395e;
+  --color-header-text: #ffffff;
+  --color-textarea-bg: #eaeaea;
+  --color-error-bg: #fef2f2;
+  --color-error-border: #fca5a5;
+  --color-error-text: #dc2626;
+  --color-result-card-border: #d1d5db;
+
+  /* Typography */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', ui-monospace, 'Roboto Mono', 'Menlo', monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   Typography helpers
+   ============================================================ */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+textarea,
+select,
+input {
+  font-family: inherit;
+}
+
+/* ============================================================
+   Link resets
+   ============================================================ */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================================
+   App Layout
+   ============================================================ */
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 420px;
+  margin: var(--space-8) auto;
+  background-color: var(--color-bg-card);
+  border: 2px solid #1a1a2e;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+.app__main {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+}
+
+/* ============================================================
+   Card
+   ============================================================ */
+.card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ============================================================
+   Chat
+   ============================================================ */
+.chat {
+  gap: var(--space-4);
+}
+
+.chat__window {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: 340px;
+  min-height: 140px;
+  overflow-y: auto;
+  padding-right: var(--space-1);
+}
+
+.message {
+  display: flex;
+}
+
+.message__bubble {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+.message__text {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+/* ── Boarding-pass route header ── */
+.message__route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-2);
+  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.message__route-dest {
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.message__route--origin {
+  justify-content: flex-start;
+  color: rgba(26, 26, 26, 0.5);
+  border-bottom-color: rgba(26, 26, 26, 0.18);
+}
+
+.message--system .message__bubble,
+.message--bot .message__bubble {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.message--user .message__bubble {
+  background-color: #b9bdc6;
+  color: var(--color-text);
+}
+
+.message--error .message__bubble {
+  background-color: var(--color-error-bg);
+  color: var(--color-error-text);
+  border: 1.5px solid var(--color-error-border);
+}
+
+.message--error .message__text {
+  font-weight: 500;
+}
+
+/* ── Typing indicator ── */
+.message__bubble--typing {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.85);
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typing-bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* ── Composer ── */
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  background-color: var(--color-textarea-bg);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  transition: border-color 0.15s ease;
+}
+
+.composer:focus-within {
+  border-color: var(--color-border-focus);
+}
+
+.composer__input {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  max-height: 120px;
+  padding: var(--space-2) 0;
+}
+
+.composer__send {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  color: #16a34a;
+  transition: background-color 0.12s ease, opacity 0.12s ease;
+}
+
+.composer__send svg {
+  width: 22px;
+  height: 22px;
+}
+
+.composer__send:hover:not(:disabled) {
+  background-color: rgba(22, 163, 74, 0.12);
+}
+
+.composer__send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.composer__send:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ── Language flag bar (boarding-pass destination) ── */
+.lang-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  border: none;
+  padding: var(--space-4) 0 0;
+  margin: 0;
+  border-top: 1.5px dashed var(--color-result-card-border);
+}
+
+.lang-bar__legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.lang-bar__flags {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.lang-bar__option {
+  display: inline-flex;
+  padding: 3px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.12s ease, transform 0.1s ease;
+}
+
+.lang-bar__option:hover {
+  transform: translateY(-1px);
+}
+
+.lang-bar__option--active {
+  border-color: var(--color-accent);
+}
+
+.lang-bar__option:focus-within {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.lang-bar__flag {
+  display: block;
+  width: 46px;
+  height: 31px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+/* ============================================================
+   Header
+   ============================================================ */
+.header {
+  position: relative;
+  background-color: #7d1535;
+  color: var(--color-header-text);
+  padding: var(--space-5) var(--space-8) var(--space-6);
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/assets/worldmap.png');
+  background-size: 165%;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.6;
+  mix-blend-mode: screen;
+}
+
+.header__inner {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.header__parrot {
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  transform: translateY(-4px);
+}
+
+.header__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.header__title {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.8rem;
+  font-weight: 400;
+  color: var(--color-accent);
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.header__tagline {
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+/* ── Screen-reader only ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 600px) {
+  .header {
+    padding: var(--space-4) var(--space-4) var(--space-5);
+  }
+
+  .header__parrot {
+    width: 72px;
+  }
+
+  .header__title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    max-width: none;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    min-height: 100vh;
+  }
+
+  .app__main {
+    padding: var(--space-3);
+  }
+}
